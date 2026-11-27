@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你的潜意识人格测试</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#1d1f2e; --paper:#272a3d; --card:#2f3247;
+  --ink:#ece9f5; --soft:#b3aec4; --faint:#7e7a92;
+  --purple:#8a7ec9; --purple-deep:#6558a3; --purple-soft:#3a3557;
+  --blue:#5f6ea8; --blue-soft:#303757;
+  --gold:#c8a45c; --gold-soft:#3d3726;
+  --line:#3c3f55; --radius:24px;
+  --shadow:0 12px 34px rgba(0,0,0,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1100px 680px at 85% -10%, rgba(138,126,201,.2), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(95,110,168,.18), transparent 55%),
+    var(--bg);
+  color:var(--ink); min-height:100vh; line-height:1.6;
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+.view{display:none;animation:fadeIn .45s ease both;}
+.view.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+#home{min-height:100vh;padding:40px 0;}
+#home.active{display:flex;flex-direction:column;justify-content:center;}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:42px 30px 34px;position:relative;overflow:hidden;}
+.hero .blob{position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(12px);opacity:.4;}
+.hero .blob.b1{background:var(--purple-soft);top:-60px;right:-50px;}
+.hero .blob.b2{background:var(--blue-soft);bottom:-70px;left:-60px;}
+.hero .inner{position:relative;}
+.hero .kicker{letter-spacing:.3em;font-size:12px;color:var(--gold);margin-bottom:18px;}
+.hero h1{font-weight:900;font-size:30px;line-height:1.4;margin-bottom:16px;}
+.hero h1 .hl{color:var(--purple);}
+.hero p.desc{color:var(--soft);font-size:15px;margin-bottom:26px;}
+.tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;}
+.tag{font-size:13px;color:var(--purple);background:var(--purple-soft);border-radius:999px;padding:6px 14px;}
+.meta-row{display:flex;gap:18px;padding:16px 0 26px;border-top:1px dashed var(--line);}
+.meta-row .m{flex:1;text-align:center;}
+.meta-row .m b{display:block;font-size:22px;color:var(--purple);}
+.meta-row .m span{font-size:12px;color:var(--faint);}
+.btn{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.14em;color:#fff;background:linear-gradient(135deg,var(--purple),var(--purple-deep));padding:17px 20px;border-radius:18px;box-shadow:0 12px 24px rgba(101,88,163,.35);transition:transform .18s ease,box-shadow .18s ease;}
+.btn:active{transform:translateY(2px);}
+.btn.ghost{background:transparent;color:var(--purple);border:1.5px solid var(--purple);box-shadow:none;margin-top:14px;}
+.disclaimer{margin-top:22px;text-align:center;font-size:12px;color:var(--faint);}
+
+#quiz{padding:28px 0 40px;}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.quiz-head .step{font-size:14px;color:var(--soft);white-space:nowrap;font-weight:500;}
+.progress{flex:1;height:9px;background:var(--paper);border-radius:999px;overflow:hidden;}
+.progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--purple));transition:width .4s ease;}
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 24px 24px;margin-top:10px;}
+.q-index{font-size:12px;letter-spacing:.25em;color:var(--gold);margin-bottom:12px;}
+.q-title{font-size:21px;font-weight:700;line-height:1.55;margin-bottom:24px;}
+.opts{display:flex;flex-direction:column;gap:14px;}
+.opt{display:flex;gap:14px;align-items:flex-start;cursor:pointer;border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--paper);transition:all .18s ease;}
+.opt:hover{border-color:var(--purple);}
+.opt .badge{flex:0 0 30px;height:30px;border-radius:10px;background:var(--gold-soft);color:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+.opt .txt{font-size:15.5px;color:var(--ink);}
+.opt.selected{border-color:var(--purple);background:var(--purple-soft);}
+.opt.selected .badge{background:var(--purple);color:#fff;}
+.quiz-foot{display:flex;gap:12px;margin-top:22px;}
+.quiz-foot .btn{flex:1;}
+.btn-back{flex:0 0 48px;border:1.5px solid var(--line);background:var(--card);border-radius:18px;color:var(--soft);font-size:18px;cursor:pointer;}
+.q-card.enter{animation:qIn .38s ease both;}
+@keyframes qIn{from{opacity:0;transform:translateX(26px);}to{opacity:1;transform:translateX(0);}}
+
+#result{padding:30px 0 50px;}
+.result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;}
+.result-banner{padding:40px 26px 30px;text-align:center;color:#fff;}
+.result-banner .r-kicker{letter-spacing:.28em;font-size:12px;opacity:.9;margin-bottom:14px;}
+.result-banner .r-avatar{width:84px;height:84px;margin:0 auto 16px;border-radius:28px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;}
+.result-banner .r-name{font-size:28px;font-weight:900;letter-spacing:.06em;}
+.result-banner .r-cat{margin-top:8px;font-size:14px;opacity:.92;}
+.r-quote{margin:0 26px;padding:22px 20px;background:var(--purple-soft);border-left:3px solid var(--gold);border-radius:0 16px 16px 0;font-size:17px;font-weight:500;color:var(--ink);margin-top:24px;}
+.r-body{padding:26px 26px 10px;}
+.r-block{margin-bottom:24px;}
+.r-block h3{font-size:16px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.r-block h3::before{content:"";width:8px;height:8px;background:var(--purple);border-radius:3px;transform:rotate(45deg);}
+.r-block p{font-size:15px;color:var(--soft);}
+.trait-list{display:flex;flex-wrap:wrap;gap:10px;}
+.trait-list span{background:var(--purple-soft);color:#d7d0f0;border-radius:999px;padding:7px 14px;font-size:13.5px;}
+.egg{background:var(--paper);border:1px dashed var(--gold);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--gold);}
+.bars{display:flex;flex-direction:column;gap:12px;}
+.bar-row{display:flex;align-items:center;gap:12px;}
+.bar-row .bl{flex:0 0 64px;font-size:13px;color:var(--soft);}
+.bar-row .bt{flex:1;height:9px;background:var(--paper);border-radius:999px;overflow:hidden;}
+.bar-row .bt i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--purple));}
+.bar-row .bv{flex:0 0 30px;text-align:right;font-size:12px;color:var(--faint);}
+.r-note{font-size:12px;color:var(--faint);margin-top:8px;}
+.result-actions{padding:0 26px 30px;}
+.share-tip{text-align:center;font-size:12px;color:var(--faint);margin:18px 0 0;}
+
+@media (max-width:480px){
+  .hero{padding:32px 22px 26px;}
+  .hero h1{font-size:25px;}
+  .q-card{padding:24px 18px 18px;}
+  .q-title{font-size:19px;}
+  .result-banner .r-name{font-size:24px;}
+  .r-body{padding:22px 20px 8px;}
+  .result-actions{padding:0 20px 26px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home" class="view active">
+    <div class="hero">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="inner">
+        <div class="kicker">探 索 意 识 之 下 的 你</div>
+        <h1>测一测<br>你的<span class="hl">潜意识人格</span></h1>
+        <p class="desc">不问刻意表现，从直觉反应、内心联想和压力本能里，照出你意识之下不常显露的那一面。</p>
+        <div class="tag-row">
+          <span class="tag">守护</span><span class="tag">探索</span><span class="tag">控制</span>
+          <span class="tag">游离</span><span class="tag">共情</span><span class="tag">力量</span><span class="tag">内省</span>
+        </div>
+        <div class="meta-row">
+          <div class="m"><b>40</b><span>道情境选择题</span></div>
+          <div class="m"><b>7</b><span>种潜意识人格</span></div>
+          <div class="m"><b>3</b><span>分钟左右</span></div>
+        </div>
+        <button type="button" class="btn" onclick="startQuiz()">开 始 测 试</button>
+        <p class="disclaimer">本测试仅供趣味联想与自我觉察，不做心理分析、催眠或专业诊断。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="view">
+    <div class="quiz-head">
+      <span class="step" id="stepText">1 / 40</span>
+      <div class="progress"><i id="barFill"></i></div>
+    </div>
+    <div class="q-card" id="qCard">
+      <div class="q-index" id="qIndex">第 1 题</div>
+      <div class="q-title" id="qTitle"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="quiz-foot">
+      <button type="button" class="btn-back" id="btnBack" onclick="prevQ()">←</button>
+      <button type="button" class="btn" id="btnNext" onclick="nextQ()">下一题</button>
+    </div>
+  </section>
+
+  <section id="result" class="view">
+    <div class="result-card" id="resultCard"></div>
+    <div class="result-actions">
+      <button type="button" class="btn ghost" onclick="restart()">再 测 一 次</button>
+      <p class="share-tip">截图保存本页，看看意识之下的你是哪一种人格。</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const DIMS = {
+  guardian: {label:"守护"},
+  explorer: {label:"探索"},
+  controller:{label:"控制"},
+  drifter:  {label:"游离"},
+  empath:   {label:"共情"},
+  power:    {label:"力量"},
+  introvert:{label:"内省"}
+};
+
+const QUESTIONS = [
+  {q:"突然来到一个陌生地方，你本能先？", options:[
+    {t:"先留意对方需不需要安慰", d:"empath"},
+    {t:"四处转悠，找新鲜玩意", d:"explorer"},
+    {t:"规划接下来怎么安排", d:"controller"},
+    {t:"随大流，走到哪算哪", d:"drifter"}
+  ]},
+  {q:"做选择时，你更信什么？", options:[
+    {t:"心里那种说不清的直觉", d:"introvert"},
+    {t:"反复掂量后的掌控感", d:"controller"},
+    {t:"想赢、想拿下的冲劲", d:"power"},
+    {t:"能体谅到对方感受的反应", d:"empath"}
+  ]},
+  {q:"梦里更常出现哪种场景？", options:[
+    {t:"守护在乎的人、守住某样东西", d:"guardian"},
+    {t:"出发去远方、探索未知", d:"explorer"},
+    {t:"事情失控、怎么也抓不住", d:"controller"},
+    {t:"一个人飘着、与世无争", d:"drifter"}
+  ]},
+  {q:"没人要求你时，你内心更想？", options:[
+    {t:"照顾身边人的情绪感受", d:"empath"},
+    {t:"找点没试过的新鲜事", d:"explorer"},
+    {t:"把生活安排得井井有条", d:"controller"},
+    {t:"放空，什么都不安排", d:"drifter"}
+  ]},
+  {q:"面对别人的情绪，你容易？", options:[
+    {t:"跟着一起波动，感同身受", d:"empath"},
+    {t:"想办法稳住局面", d:"controller"},
+    {t:"本能想保护、安抚对方", d:"guardian"},
+    {t:"抽离出来，保持旁观", d:"drifter"}
+  ]},
+  {q:"你内心深处更渴望？", options:[
+    {t:"被人需要、成为依靠", d:"guardian"},
+    {t:"憋着劲想压过对方", d:"power"},
+    {t:"一切尽在掌握", d:"controller"},
+    {t:"内心平静、不被打扰", d:"introvert"}
+  ]},
+  {q:"遇到想争取的东西，你骨子里？", options:[
+    {t:"有一股不服输的劲头", d:"power"},
+    {t:"默默蓄力、等合适时机", d:"introvert"},
+    {t:"先看能不能保护到在意的人", d:"guardian"},
+    {t:"随缘，争不到就算", d:"drifter"}
+  ]},
+  {q:"压力来临时，你的本能反应？", options:[
+    {t:"扛起责任，先护住大家", d:"guardian"},
+    {t:"逃离当前环境，换个地方", d:"explorer"},
+    {t:"梳理步骤，把局面重新控制住", d:"controller"},
+    {t:"麻木应付，先撑过去", d:"drifter"}
+  ]},
+  {q:"你最常被哪种内心声音占据？", options:[
+    {t:"先安抚大家的情绪", d:"empath"},
+    {t:"这事必须按我的来", d:"controller"},
+    {t:"我还想看看更大的世界", d:"explorer"},
+    {t:"算了，怎样都行", d:"drifter"}
+  ]},
+  {q:"一段关系里，你潜意识更怕？", options:[
+    {t:"自己没照顾好对方", d:"guardian"},
+    {t:"被绑住、失去空间", d:"explorer"},
+    {t:"关系脱离自己掌控", d:"controller"},
+    {t:"投入太多最后受伤", d:"empath"}
+  ]},
+  {q:"面对不确定性，你？", options:[
+    {t:"先稳住情绪，慢慢消化", d:"introvert"},
+    {t:"主动去探路、摸清情况", d:"explorer"},
+    {t:"列计划、设预案降低变数", d:"controller"},
+    {t:"走一步看一步，不焦虑", d:"drifter"}
+  ]},
+  {q:"你内心最有力量的一面是？", options:[
+    {t:"关键时刻扛得住", d:"power"},
+    {t:"对人对事的温柔", d:"empath"},
+    {t:"定计划也要留出冲刺余地", d:"power"},
+    {t:"冷静自持的清醒", d:"introvert"}
+  ]},
+  {q:"别人眼里的你，和内心真实的你更接近？", options:[
+    {t:"外表坚强，内心很在意", d:"guardian"},
+    {t:"外表随和，心里有主意", d:"controller"},
+    {t:"外表开朗，其实常向内消化", d:"introvert"},
+    {t:"外表淡定，内心憋着一股劲", d:"power"}
+  ]},
+  {q:"面对冲突，你潜意识里？", options:[
+    {t:"想护着弱势的一方", d:"guardian"},
+    {t:"看着随和，心里憋着赢的劲", d:"power"},
+    {t:"先共情双方、缓和气氛", d:"empath"},
+    {t:"躲开冲突、不想卷入", d:"drifter"}
+  ]},
+  {q:"你独处时，内心状态多是？", options:[
+    {t:"和自己对话、想很多", d:"introvert"},
+    {t:"琢磨新点子、新方向", d:"explorer"},
+    {t:"复盘事情、安排后续", d:"controller"},
+    {t:"彻底放空、什么都不想", d:"drifter"}
+  ]},
+  {q:"你骨子里信任什么？", options:[
+    {t:"时间和真心会证明", d:"guardian"},
+    {t:"自己闯出来的判断", d:"explorer"},
+    {t:"规则和计划带来的安稳", d:"controller"},
+    {t:"顺其自然的安排", d:"drifter"}
+  ]},
+  {q:"看到别人陷入困境，你潜意识？", options:[
+    {t:"想出手帮他兜底", d:"guardian"},
+    {t:"想陪他一起找出路", d:"explorer"},
+    {t:"靠自己闯出来的判断最可信", d:"power"},
+    {t:"感同身受，心里不好受", d:"empath"}
+  ]},
+  {q:"你内心最容易被什么牵动？", options:[
+    {t:"先共情他的难处", d:"empath"},
+    {t:"没见过的风景和可能性", d:"explorer"},
+    {t:"事情有没有按预期走", d:"controller"},
+    {t:"别人对自己的态度", d:"empath"}
+  ]},
+  {q:"面对自己的欲望，你倾向？", options:[
+    {t:"克制它，别影响别人", d:"guardian"},
+    {t:"追上去，满足自己", d:"power"},
+    {t:"规划怎么合理得到", d:"controller"},
+    {t:"压下去，不争不抢", d:"drifter"}
+  ]},
+  {q:"你觉得自己内心更像？", options:[
+    {t:"一座可以依靠的山", d:"guardian"},
+    {t:"一条往远方流的河", d:"explorer"},
+    {t:"一套精密运转的钟", d:"controller"},
+    {t:"一阵来去自由的风", d:"drifter"}
+  ]},
+  {q:"团队出了问题，你潜意识先想？", options:[
+    {t:"谁受影响最大，先护住他", d:"guardian"},
+    {t:"能不能换条路绕过去", d:"explorer"},
+    {t:"责任在哪、怎么重新调度", d:"controller"},
+    {t:"先别找到我头上", d:"drifter"}
+  ]},
+  {q:"你内心最强烈的情绪是？", options:[
+    {t:"温柔和牵挂", d:"guardian"},
+    {t:"好奇与向往", d:"explorer"},
+    {t:"责任在我，必须拿下局面", d:"power"},
+    {t:"疲惫与抽离", d:"drifter"}
+  ]},
+  {q:"面对新认识的人，你本能是？", options:[
+    {t:"观察对方需不需要照顾", d:"guardian"},
+    {t:"好奇他有什么故事", d:"explorer"},
+    {t:"判断能不能合作、怎么相处", d:"controller"},
+    {t:"保持距离，慢慢了解", d:"introvert"}
+  ]},
+  {q:"你在压力下最容易暴露的倾向？", options:[
+    {t:"过度承担、什么都揽", d:"guardian"},
+    {t:"想逃开现有环境", d:"explorer"},
+    {t:"想控制一切、不肯放手", d:"controller"},
+    {t:"情绪麻木、随波逐流", d:"drifter"}
+  ]},
+  {q:"内心深处，你希望被怎样对待？", options:[
+    {t:"信任我、把后背交给我", d:"guardian"},
+    {t:"给我空间、别约束我", d:"explorer"},
+    {t:"尊重我的节奏和安排", d:"controller"},
+    {t:"温和相待、不要逼我", d:"empath"}
+  ]},
+  {q:"你更认同内心哪句话？", options:[
+    {t:"被温柔理解、彼此体谅", d:"empath"},
+    {t:"外面还有很多我没见过", d:"explorer"},
+    {t:"局面不能失控", d:"controller"},
+    {t:"不争不抢，随缘就好", d:"drifter"}
+  ]},
+  {q:"面对批评，你潜意识反应？", options:[
+    {t:"反思是不是自己没做好", d:"empath"},
+    {t:"憋着一股劲想证明给对方看", d:"power"},
+    {t:"局面不能输，得争回来", d:"power"},
+    {t:"表面接受，内心隔离开", d:"introvert"}
+  ]},
+  {q:"你潜意识里的安全感来自？", options:[
+    {t:"身边有人可以依靠", d:"guardian"},
+    {t:"自己有探索和适应的能力", d:"explorer"},
+    {t:"一切都在计划和掌控里", d:"controller"},
+    {t:"内心不被外界左右", d:"introvert"}
+  ]},
+  {q:"焦虑或失眠时，你心里常是？", options:[
+    {t:"在保护谁、追赶谁", d:"guardian"},
+    {t:"在逃、在迷路、找不到方向", d:"explorer"},
+    {t:"在慌乱地补救失控的局面", d:"controller"},
+    {t:"觉得无力、只能旁观", d:"drifter"}
+  ]},
+  {q:"你内心最想释放的一面是？", options:[
+    {t:"被照顾太久，想依靠别人", d:"empath"},
+    {t:"被束缚太久，想放肆一把", d:"power"},
+    {t:"想向内探索、了解自己", d:"introvert"},
+    {t:"想尝试没做过的事", d:"explorer"}
+  ]},
+  {q:"你处理他人期待的方式是？", options:[
+    {t:"尽量满足、不辜负", d:"guardian"},
+    {t:"守住自己的底线，不被绑架", d:"controller"},
+    {t:"先照顾对方情绪", d:"empath"},
+    {t:"含糊应付、慢慢淡化", d:"drifter"}
+  ]},
+  {q:"你骨子里的动力是？", options:[
+    {t:"守护重要的人和事", d:"guardian"},
+    {t:"探索更多未知与可能", d:"explorer"},
+    {t:"证明自己、赢下目标", d:"power"},
+    {t:"想把心里的想法捋清楚", d:"introvert"}
+  ]},
+  {q:"面对一个人的离开，你潜意识？", options:[
+    {t:"反省是不是自己没留住", d:"guardian"},
+    {t:"接受变化，继续往前走", d:"explorer"},
+    {t:"想搞清楚离开的原因", d:"controller"},
+    {t:"难过但不深究，随时间淡去", d:"drifter"}
+  ]},
+  {q:"你内心容易压抑的是？", options:[
+    {t:"自己真实的需求", d:"guardian"},
+    {t:"冒险和不安分的念头", d:"explorer"},
+    {t:"想搞清楚并把它扳回来", d:"power"},
+    {t:"敏感脆弱的情绪", d:"introvert"}
+  ]},
+  {q:"哪种情境最戳中你的潜意识？", options:[
+    {t:"有人把后背交给你", d:"guardian"},
+    {t:"一条通向未知的路", d:"explorer"},
+    {t:"秩序被打乱、局面混乱", d:"controller"},
+    {t:"没人注意到你、独自待着", d:"introvert"}
+  ]},
+  {q:"你在关系中不自觉扮演？", options:[
+    {t:"照顾者、兜底的人", d:"guardian"},
+    {t:"引路、带动气氛的人", d:"explorer"},
+    {t:"定规则、做安排的人", d:"controller"},
+    {t:"安静配合、不多主张的人", d:"drifter"}
+  ]},
+  {q:"面对自身局限，你潜意识？", options:[
+    {t:"想突破它、证明不服输", d:"power"},
+    {t:"接纳它，和自己和解", d:"introvert"},
+    {t:"想分析怎么补上短板", d:"controller"},
+    {t:"绕开它，换个活法", d:"drifter"}
+  ]},
+  {q:"你内心最隐蔽的渴望是？", options:[
+    {t:"被坚定地选择和依靠", d:"guardian"},
+    {t:"无拘无束地去经历一切", d:"explorer"},
+    {t:"拥有说了算的掌控感", d:"controller"},
+    {t:"被理解、被温柔接住", d:"empath"}
+  ]},
+  {q:"你情绪最满的时候，通常是？", options:[
+    {t:"护着在意的人时", d:"guardian"},
+    {t:"发现新机会、新体验时", d:"explorer"},
+    {t:"把混乱局面理清时", d:"controller"},
+    {t:"安静独处、和自己相处时", d:"introvert"}
+  ]},
+  {q:"剥掉所有外在表现，你内在底色更接近？", options:[
+    {t:"守护型的温柔", d:"guardian"},
+    {t:"探索型的向往", d:"explorer"},
+    {t:"控制型的笃定", d:"controller"},
+    {t:"内省型的安静", d:"introvert"}
+  ]}
+];
+
+const PERSONAS = {
+  guardian:{
+    name:"守护型", title:"守夜人", avatar:"护",
+    traits:["默默照顾","给人安全感","习惯兜底","看重承诺"],
+    reason:"你潜意识里总把别人放在前面，习惯先护住身边的人。你不声张，却在关系里承担着照顾和兜底的角色，别人很容易对你产生依赖和信任。",
+    scenes:["需要有人托底的团队","照顾他人情绪的关系","承担责任、保护同伴的场合"],
+    careers:["支持保障","关怀陪伴","可靠副手","后勤与守护类岗位"],
+    hidden:"你的隐藏优势是「稳定托底感」——别人把后背交给你时会安心，这份可靠和担当，是关系和团队里很难替代的支撑力量。",
+    egg:"彩蛋：你常常先把别人安排好，最后才想起自己。",
+    quote:"“我不一定耀眼，但只要有我在，身后就有人可依。”",
+    banner:"linear-gradient(160deg,#5f6ea8,#3f4a78)"
+  },
+  explorer:{
+    name:"探索型", title:"远行者", avatar:"探",
+    traits:["好奇活跃","不安于现状","寻找新可能","向往自由"],
+    reason:"你潜意识里一直对未知有向往，不爱被固定状态困住。你总想看看更大的世界、试更多可能，这种不安分其实是你内心生命力和好奇心的来源。",
+    scenes:["需要开拓和尝试的新领域","流动、变化多的环境","能不断接触新事物的工作"],
+    careers:["旅行体验","调研探索","跨界尝试","创业与新方向"],
+    hidden:"你的隐藏优势是「适应与好奇」——你敢进陌生环境，也能在变化里找到机会，这份探索欲会不断把你带向新的成长。",
+    egg:"彩蛋：你的收藏夹里躺着一堆“以后想去/想学”的清单。",
+    quote:"“我的心一直在路上，没见过的都想亲自去看看。”",
+    banner:"linear-gradient(160deg,#6fa89a,#477a6e)"
+  },
+  controller:{
+    name:"控制型", title:"掌局者", avatar:"控",
+    traits:["想要掌控","习惯规划","害怕失控","讲究条理"],
+    reason:"你潜意识里希望局面在自己的计划之内，凡事喜欢安排清楚、留好预案。你对混乱和不确定比较敏感，倾向于通过梳理和调度，把事情握在自己手里。",
+    scenes:["需要统筹规划的事务","流程和秩序要求高的场景","掌控节奏与风险的岗位"],
+    careers:["项目规划","流程管理","风险把控","调度统筹"],
+    hidden:"你的隐藏优势是「秩序建构力」——你能把杂乱的局面理顺、提前规避风险，这种对节奏和局面的掌控，能让事情稳稳落地。",
+    egg:"彩蛋：东西一旦不在你熟悉的位置，你会有点浑身不舒服。",
+    quote:"“我不是要攥住谁，只是受不了局面脱离计划。”",
+    banner:"linear-gradient(160deg,#6558a3,#443a75)"
+  },
+  drifter:{
+    name:"游离型", title:"旁观者", avatar:"游",
+    traits:["随波逐流","回避冲突","随性淡然","习惯抽离"],
+    reason:"你潜意识里不爱争抢，遇到压力容易先退到一旁。你习惯随大流、少主张，表面随和，其实是在和事情保持距离，不轻易把自己卷进去。",
+    scenes:["低竞争、少决策的环境","按部就班、不用扛压的工作","可以保持个人空间的氛围"],
+    careers:["事务性执行","独立后台","弹性配合型岗位"],
+    hidden:"你的隐藏优势是「情绪抽离力」——你不容易被卷入纷争和情绪漩涡，这种旁观感能让你避开很多内耗，保持自己的节奏。",
+    egg:"彩蛋：场面越热闹，你内心越容易悄悄往后退一步。",
+    quote:"“我不抢镜头，在旁边看着也是一种自在。”",
+    banner:"linear-gradient(160deg,#7e8aa0,#566176)"
+  },
+  empath:{
+    name:"共情型", title:"共振者", avatar:"感",
+    traits:["感知他人","情绪共振","内心柔软","边界感偏弱"],
+    reason:"你潜意识里对别人的情绪格外敏感，容易和他人产生共鸣。你习惯先体会对方的感受，甚至会把别人的心事背到自己身上，柔软是你很深的底色。",
+    scenes:["需要理解和安抚他人的场合","与人深度交流的关系","照顾情绪和氛围的团队"],
+    careers:["关怀倾听","用户沟通","陪伴支持","情感相关内容"],
+    hidden:"你的隐藏优势是「情绪理解力」——你能察觉到别人没说出口的感受，这份敏感让你容易被信任，也能更好地连接他人。",
+    egg:"彩蛋：看个故事或电影，你常常比当事人还先红了眼眶。",
+    quote:"“别人的情绪我接得住，只是偶尔也会累。”",
+    banner:"linear-gradient(160deg,#b08aa8,#7d5a76)"
+  },
+  power:{
+    name:"力量型", title:"征服者", avatar:"强",
+    traits:["要强好胜","征服欲强","争强好胜","能量充沛"],
+    reason:"你潜意识里有一股不服输的劲，面对目标和挑战时渴望胜出。你内心能量强，不愿被看轻，越是有对抗和竞争，越能激起你往前冲的斗志。",
+    scenes:["需要攻坚和争胜的赛道","有明确目标和比拼的环境","高压下要突围的场合"],
+    careers:["竞技比拼","攻坚突破","目标导向岗位","需要魄力的一线"],
+    hidden:"你的隐藏优势是「斗志与冲劲」——你憋着一股不服输的能量，越是难啃的目标越能激发你，这种胜负心会转化成很强的行动力。",
+    egg:"彩蛋：别人一句“你行不行”，最容易激起你的胜负欲。",
+    quote:"“我可以输一次，但绝不会认怂认输。”",
+    banner:"linear-gradient(160deg,#c06a5e,#8a3f36)"
+  },
+  introvert:{
+    name:"内省型", title:"深思者", avatar:"思",
+    traits:["向内观察","独处充电","深思熟虑","敏感细腻"],
+    reason:"你潜意识里习惯往内看，很多决定先在心里反复掂量。你需要独处来消化情绪、梳理想法，别人眼里的安静，其实是你在和自己对话、慢慢想清楚。",
+    scenes:["需要专注思考的独立工作","沉淀和复盘的阶段","与自己内心相处的时间"],
+    careers:["研究思考","文字创作","独立钻研","深度分析类工作"],
+    hidden:"你的隐藏优势是「自我觉察力」——你了解自己的情绪和想法，不被外界声音轻易带偏，这种向内的清醒会帮你做出更贴合自己的选择。",
+    egg:"彩蛋：你做过的决定，大多在心里已经来回想过很多遍。",
+    quote:"“热闹是别人的，我在自己心里自有一方天地。”",
+    banner:"linear-gradient(160deg,#8a9a7a,#5e6e50)"
+  }
+};
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+const $ = id => document.getElementById(id);
+
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  $(name).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function startQuiz(){ current=0; answers=new Array(QUESTIONS.length).fill(null); showView("quiz"); renderQ(false); }
+function renderQ(animate=true){
+  const q=QUESTIONS[current];
+  $("stepText").textContent=(current+1)+" / "+QUESTIONS.length;
+  $("barFill").style.width=(current/QUESTIONS.length*100)+"%";
+  $("qIndex").textContent="第 "+(current+1)+" 题";
+  $("qTitle").textContent=q.q;
+  const box=$("opts"); box.innerHTML="";
+  const letters=["A","B","C","D"];
+  q.options.forEach((op,i)=>{
+    const div=document.createElement("div");
+    div.className="opt"+(answers[current]===i?" selected":"");
+    div.innerHTML=`<div class="badge">${letters[i]}</div><div class="txt">${op.t}</div>`;
+    div.onclick=()=>selectOption(i);
+    box.appendChild(div);
+  });
+  $("btnNext").textContent=current===QUESTIONS.length-1?"查看结果":"下一题";
+  $("btnBack").style.visibility=current===0?"hidden":"visible";
+  if(animate){const card=$("qCard");card.classList.remove("enter");void card.offsetWidth;card.classList.add("enter");}
+}
+function selectOption(i){ answers[current]=i; [...$("opts").children].forEach((el,idx)=>el.classList.toggle("selected",idx===i)); }
+function nextQ(){
+  if(answers[current]===null){ $("qCard").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:300}); return; }
+  if(current<QUESTIONS.length-1){current++;renderQ();}else{finish();}
+}
+function prevQ(){ if(current>0){current--;renderQ();} }
+
+function calcScores(){
+  const scores={guardian:0,explorer:0,controller:0,drifter:0,empath:0,power:0,introvert:0};
+  answers.forEach((ans,qi)=>{ if(ans===null)return; scores[QUESTIONS[qi].options[ans].d]+=3; });
+  return scores;
+}
+function pickPersona(scores){ const order=Object.keys(PERSONAS);let best=order[0]; order.forEach(k=>{if(scores[k]>scores[best])best=k;}); return best; }
+function finish(){ const scores=calcScores(); renderResult(pickPersona(scores),scores); showView("result"); }
+function renderResult(key,scores){
+  const p=PERSONAS[key]; const max=Math.max(1,...Object.values(scores));
+  const bars=Object.keys(DIMS).map(k=>{const w=Math.round(scores[k]/max*100);return `<div class="bar-row"><div class="bl">${DIMS[k].label}</div><div class="bt"><i style="width:${w}%"></i></div><div class="bv">${scores[k]}</div></div>`;}).join("");
+  $("resultCard").innerHTML=`
+    <div class="result-banner" style="background:${p.banner}">
+      <div class="r-avatar">${p.avatar}</div>
+      <div class="r-kicker">你 意 识 之 下 的 那 一 面</div>
+      <div class="r-name">${p.name}</div>
+      <div class="r-cat">${p.title} · 与你高度契合</div>
+    </div>
+    <div class="r-quote">${p.quote}</div>
+    <div class="r-body">
+      <div class="r-block"><h3>人格特点</h3><div class="trait-list">${p.traits.map(t=>`<span>${t}</span>`).join("")}</div></div>
+      <div class="r-block"><h3>匹配理由</h3><p>${p.reason}</p></div>
+      <div class="r-block"><h3>适合你的表现场景</h3><div class="trait-list">${p.scenes.map(t=>`<span>${t}</span>`).join("")}</div></div>
+      <div class="r-block"><h3>相关方向参考</h3><div class="trait-list">${p.careers.map(t=>`<span>${t}</span>`).join("")}</div><p class="r-note">* 方向仅为趣味参考，不构成专业建议。</p></div>
+      <div class="r-block"><h3>隐藏优势</h3><p>${p.hidden}</p></div>
+      <div class="r-block"><h3>趣味彩蛋</h3><div class="egg">${p.egg}</div></div>
+      <div class="r-block"><h3>你的七维画像</h3><div class="bars">${bars}</div></div>
+    </div>`;
+}
+function restart(){ showView("home"); }
+if(QUESTIONS.length!==40) console.warn("题目数量为 "+QUESTIONS.length+"，预期 40");
+</script>
+</body>
+</html>
